@@ -1,10 +1,8 @@
--- Create Database
+
 CREATE DATABASE IF NOT EXISTS taxpayer_db;
 USE taxpayer_db;
 
--- ===========================
--- Taxpayer Table
--- ===========================
+
 DROP TABLE IF EXISTS Taxpayer;
 
 CREATE TABLE Taxpayer (
@@ -37,9 +35,7 @@ VALUES
 (105, 'EFGHJ5678K', 'Kiran Rao', '1990-01-18', 'Freelancer', 750000.00, 'kiran.rao@example.com', TRUE),
 (106, 'FGHJK6789L', 'Meera Singh', '1985-12-30', 'Consultant', 1500000.00, 'meera.singh@example.com', TRUE);
 
--- ===========================
--- Income Category Table
--- ===========================
+
 DROP TABLE IF EXISTS Income_category;
 
 CREATE TABLE Income_category (
@@ -85,20 +81,160 @@ INSERT INTO Financial_year (
     end_date,
     fling_deadline,
     is_current
-) 
-VALUES 
-(
+) VALUES 
 (1,'2020-2021','2020-04-01','2021-03-31','2021-07-31',FALSE),
 (2,'2021-2022','2021-04-01','2022-03-31','2022-07-31',FALSE),
 (3,'2022-2023','2022-04-01','2023-03-31','2023-07-31',FALSE),
 (4,'2023-2024','2023-04-01','2024-03-31','2024-07-31',FALSE),
 (5,'2024-2025','2024-04-01','2025-03-31','2025-07-31',FALSE),
-(6,'2025-2026','2025-04-01','2026-03-31','2026-07-31',FALSE));
-   
+(6,'2025-2026','2025-04-01','2026-03-31','2026-07-31',FALSE);
+
+USE taxpayer_db;
+DROP TABLE IF EXISTS Income_Records;
+
+CREATE TABLE Income_Records (
+    income_id INT PRIMARY KEY,
+    taxpayer_id INT NOT NULL,
+    income_source VARCHAR(100)  NOT NULL,
+    category_name VARCHAR(50)  NOT NULL,
+    amount DECIMAL(12,2) NOT NULL  ,
+    recieved_date DATE  NOT NULL,
+    financial_year VARCHAR(9) NOT NULL
+);
 
 
-SELECT * FROM Taxpayer;
+INSERT INTO Income_Records (
+    income_id ,
+    taxpayer_id ,
+    income_source,
+    category_name,
+    amount,
+    recieved_date,
+    financial_year
+    )
+ 
+VALUES
+(1001,101,'TechNova Solutions', 'Salary', 850000.00 ,'2026-03-31','2025-2026'),
+(1002, 102, 'City Care Hospital' ,'Salary', 1200000.00,'2026-03-31' ,'2025-2026'),
+(1003,103,'Reddy Enterprises', 'Business', 1800000.00 ,'2026-03-31', '2025-2026'),
+(1004 ,104, 'Sunrise School', 'Salary',620000.00,'2026-03-31','2025-2026'),
+(1005,105,'Web Design Projects','Business',750000.00,'2026-03-31','2025-2026'),
+(1006,106,'Professional Consultanting','Business',1500000.00,'2026-03-31','2025-2026');
+
+
+ALTER TABLE Taxpayer
+ADD phone_number VARCHAR(15);
+
+ALTER TABLE Income_Records
+ADD remarks VARCHAR(200);
+
+ALTER TABLE Taxpayer
+MODIFY occupation VARCHAR(100);
+
+
+USE taxpayer_db;
+DROP TABLE IF EXISTS Tax_office ;
+
+CREATE TABLE Tax_office(
+office_id INT PRIMARY KEY ,
+office_name VARCHAR(100) NOT NULL,
+city VARCHAR(100) NOT NULL
+);
+
+INSERT INTO Tax_office (
+office_id,
+office_name,
+city
+)
+VALUES 
+('230917','Archana it solutions','Hyderabad'),
+('230155','Archana it solutions','Hyderabad');
+
+TRUNCATE TABLE Tax_Office;
+
+
+
+
+
+INSERT INTO Taxpayer
+(
+    taxpayer_id,
+    pan_number,
+    full_name,
+    date_of_birth,
+    occupation,
+    annual_income,
+    email,
+    is_active
+)
+VALUES
+(
+    101,
+    'AAAAA1111A',
+    'Duplicate User',
+    '2000-01-01',
+    'Student',
+    500000.00,
+    'duplicate@example.com',
+    TRUE
+);
+
+-- Duplicate PAN Number
+
+INSERT INTO Taxpayer
+(
+    taxpayer_id,
+    pan_number,
+    full_name,
+    date_of_birth,
+    occupation,
+    annual_income,
+    email,
+    is_active
+)
+VALUES
+(
+    108,
+    'ABCDE1234F',
+    'Another User',
+    '1998-05-20',
+    'Engineer',
+    800000.00,
+    'another@example.com',
+    TRUE
+);
+
+-- NULL in full_name
+
+INSERT INTO Taxpayer
+(
+    taxpayer_id,
+    pan_number,
+    full_name,
+    date_of_birth,
+    occupation,
+    annual_income,
+    email,
+    is_active
+)
+VALUES
+(
+    109,
+    'JKLMN1234P',
+    NULL,
+    '1999-06-15',
+    'Teacher',
+    650000.00,
+    'null@example.com',
+    TRUE
+);--
+
+SELECT * FROM Tax_payer;
 
 SELECT * FROM Income_category;
 
-SELECT * FROM  Financial_year;
+SELECT * FROM  Financial_year; 
+
+SELECT * FROM  Income_Records;
+
+SELECT * FROM  Tax_office;
